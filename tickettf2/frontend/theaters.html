@@ -1,0 +1,199 @@
+
+
+
+
+
+
+
+<body>
+    <div id="navbar-container"></div>
+    
+    <!-- Your page content here -->
+  
+    <script>
+      fetch('navbar.html')
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById('navbar-container').innerHTML = html;
+        });
+    </script>
+  </body>
+  
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theaters List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .add-theater-btn {
+            display: block;
+            margin: 20px auto;
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .add-theater-btn:hover {
+            background-color: #0056b3;
+        }
+
+        form {
+            display: none;
+            background-color: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background-color: #ffc107;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Theaters List</h1>
+    <div class="container">
+
+        <button id="toggleFormBtn" class="add-theater-btn">Add New Theater</button>
+
+        <!-- Form to add or update a new theater -->
+        <form id="addTheaterForm">
+            <input type="hidden" id="theater_id" name="theater_id">
+
+            <label for="name">Theater Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required>
+
+            <label for="total_screens">Total Screens:</label>
+            <input type="number" id="total_screens" name="total_screens" required>
+
+            <label for="contact_info">Contact Information:</label>
+            <input type="text" id="contact_info" name="contact_info" required>
+
+            <button type="submit">Add Theater</button>
+        </form>
+
+        <!-- Table to display theaters -->
+        <table id="theatersTable">
+            <thead>
+                <tr>
+                    <th>Theater ID</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Total Screens</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Theater data will be populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="theaters.js"></script>
+    <script>
+        // Toggle form show/hide
+        document.getElementById("toggleFormBtn").addEventListener("click", function () {
+            const form = document.getElementById("addTheaterForm");
+            form.style.display = form.style.display === "none" || form.style.display === "" ? "block" : "none";
+            this.textContent = form.style.display === "block" ? "Hide Form" : "Add New Theater";
+        });
+    </script>
+</body>
+</html>

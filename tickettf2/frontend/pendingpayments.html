@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pending Payments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      margin: 30px;
+      color: #333;
+    }
+    table {
+      width: 90%;
+      margin: 0 auto 30px;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Admin-only role check -->
+  <script>
+    const role = (localStorage.getItem("loggedInUserRole") || "").toLowerCase();
+    if (!role) {
+      alert("Access denied. Please log in.");
+      window.location.href = "login.html";
+    }
+
+    const allowedRoles = ["admin"];
+    if (!allowedRoles.includes(role)) {
+      alert("Access denied. Admins only.");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <h1>Pending Payments</h1>
+
+  <table id="pendingPaymentsTable">
+    <thead>
+      <tr>
+        <th>Payment ID</th>
+        <th>User ID</th>
+        <th>User Name</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="pendingpayments.js"></script>
+</body>
+</html>

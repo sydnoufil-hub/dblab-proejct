@@ -1,0 +1,193 @@
+
+
+<body>
+  <div id="navbar-container"></div>
+  
+  <!-- Your page content here -->
+
+  <script>
+    fetch('navbar.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('navbar-container').innerHTML = html;
+      });
+  </script>
+</body>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bookings List</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+      color: #333;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .add-booking-btn {
+      display: block;
+      margin: 20px auto;
+      background-color: #007BFF;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .add-booking-btn:hover {
+      background-color: #0056b3;
+    }
+
+    form {
+      display: none;
+      background-color: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button[type="submit"] {
+      background-color: #28a745;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      margin-right: 5px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 30px;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bookings List</h1>
+  <div class="container">
+
+    <button id="toggleFormBtn" class="add-booking-btn">Add New Booking</button>
+
+    <form id="addBookingForm">
+      <input type="hidden" id="booking_id" />
+
+      <label for="user_id">User ID:</label>
+      <input type="number" id="user_id" required>
+
+      <label for="show_id">Show ID:</label>
+      <input type="number" id="show_id" required>
+
+      <label for="total_price">Total Price:</label>
+      <input type="number" id="total_price" required>
+
+      <label for="payment_status">Payment Status:</label>
+      <select id="payment_status" required>
+        <option value="Pending">Pending</option>
+        <option value="Successful">Successful</option>
+      </select>
+
+      <button type="submit">Add Booking</button>
+    </form>
+
+    <table id="bookingsTable">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>User ID</th>
+          <th>Show ID</th>
+          <th>Total Price</th>
+          <th>Payment Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="bookings.js"></script>
+  <script>
+    document.getElementById("toggleFormBtn").addEventListener("click", function () {
+      const form = document.getElementById("addBookingForm");
+      form.style.display = form.style.display === "none" || form.style.display === "" ? "block" : "none";
+      this.textContent = form.style.display === "block" ? "Hide Form" : "Add New Booking";
+    });
+  </script>
+</body>
+</html>

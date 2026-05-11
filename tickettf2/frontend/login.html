@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - TicketWala</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background-color: #000;
+      background-image: radial-gradient(circle at 50% 50%, #222 0%, #000 100%);
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      animation: cinematicLight 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes cinematicLight {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      background-color: #1a1a1a;
+      border: 2px solid #ffcc00;
+      padding: 40px;
+      width: 380px;
+      color: white;
+      box-shadow: 0 0 25px rgba(255, 204, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffcc00;
+      font-size: 22px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #888;
+      background-color: #f0f0f0;
+      color: #000;
+      outline: none;
+      border-radius: 0;
+    }
+
+    input:focus {
+      border: 1px solid #ffcc00;
+      background-color: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ffcc00;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 0;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .signup-link a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>🎟️ Welcome to TicketWala</h2>
+    <form id="loginForm">
+      <label for="email">Email:</label>
+      <input type="email" id="email" required />
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" required />
+
+      <button type="submit">Login</button>
+    </form>
+    <div class="signup-link">
+      Don’t have an account? <a href="signup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      try {
+        const response = await fetch("http://localhost:3000/Users");
+        const users = await response.json();
+
+        const user = users.find(u =>
+          u.email.toLowerCase() === email.toLowerCase() &&
+          u.password === password
+        );
+
+        if (!user) {
+          alert("Invalid email or password.");
+          return;
+        }
+
+        // Save to localStorage
+        localStorage.setItem("loggedInUserId", user.user_id);
+        localStorage.setItem("loggedInUserRole", user.role.toLowerCase());
+        localStorage.setItem("loggedInUserName", user.name);
+
+        // Redirect based on role
+        if (user.role.toLowerCase() === "admin") {
+          window.location.href = "admin_dashboard.html";
+        } else {
+          window.location.href = "dashboard_customer.html";
+        }
+
+      } catch (err) {
+        console.error("Login error:", err);
+        alert("Login failed. Try again.");
+      }
+    });
+  </script>
+</body>
+</html>

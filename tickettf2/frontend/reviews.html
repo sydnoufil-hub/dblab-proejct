@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reviews List</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0 10px;
+      color: #ffc107;
+      font-size: 2rem;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 10px 20px 40px;
+      background-color: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+    }
+
+    .add-review-btn {
+      display: block;
+      margin: 20px auto 10px;
+      background-color: #ffc107;
+      color: black;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .add-review-btn:hover {
+      background-color: #e0a800;
+      transform: scale(1.05);
+    }
+
+    form {
+      display: none;
+      background-color: #181818;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      background-color: #2a2a2a;
+      color: white;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .star-rating {
+      display: flex;
+      gap: 5px;
+      cursor: pointer;
+      margin: 10px 0 20px;
+    }
+
+    .star-rating span {
+      font-size: 24px;
+      color: #888;
+    }
+
+    .star-rating span.selected,
+    .star-rating span:hover,
+    .star-rating span:hover ~ span {
+      color: #ffc107;
+    }
+
+    button[type="submit"] {
+      background-color: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 30px;
+      border-collapse: collapse;
+      background-color: #121212;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+      font-size: 15px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #1f1f1f;
+    }
+
+    tr:nth-child(odd) {
+      background-color: #252525;
+    }
+
+    td {
+      color: #eaeaea;
+      font-size: 14px;
+    }
+
+    .back-btn {
+      margin-top: 40px;
+      background-color: #ffc107;
+      color: #000;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-align: center;
+      display: block;
+      text-decoration: none;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 15px;
+    }
+
+    .back-btn:hover {
+      background-color: #e0a800;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎥 Reviews List</h1>
+  <div class="container">
+
+    <button id="toggleFormBtn" class="add-review-btn">➕ Add New Review</button>
+
+    <form id="addReviewForm">
+      <input type="hidden" id="user_id" name="user_id" required />
+
+      <label for="movie_id">🎬 Movie ID:</label>
+      <input type="number" id="movie_id" name="movie_id" required />
+
+      <label for="rating">⭐ Rating:</label>
+      <div class="star-rating" id="starRating">
+        <span data-value="1">&#9733;</span>
+        <span data-value="2">&#9733;</span>
+        <span data-value="3">&#9733;</span>
+        <span data-value="4">&#9733;</span>
+        <span data-value="5">&#9733;</span>
+      </div>
+      <input type="number" id="rating" name="rating" hidden required />
+
+      <label for="review_text">📝 Your Review:</label>
+      <textarea id="review_text" name="review_text" required></textarea>
+
+      <button type="submit">Submit Review</button>
+    </form>
+
+    <table id="reviewsTable">
+      <thead>
+        <tr>
+          <th>Review ID</th>
+          <th>User ID</th>
+          <th>Movie ID</th>
+          <th>Rating</th>
+          <th>Review Text</th>
+          <th>Review Date</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <a href="dashboard_customer.html" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <script>
+    const role = (localStorage.getItem("loggedInUserRole") || "").toLowerCase();
+    if (!["admin", "customer"].includes(role)) {
+      alert("Access denied. Please log in.");
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    // Auto-fill user ID
+    document.getElementById("user_id").value = localStorage.getItem("loggedInUserId");
+
+    // Toggle review form
+    document.getElementById("toggleFormBtn").addEventListener("click", function () {
+      const form = document.getElementById("addReviewForm");
+      form.style.display = form.style.display === "none" || form.style.display === "" ? "block" : "none";
+      this.textContent = form.style.display === "block" ? "✖ Hide Form" : "➕ Add New Review";
+    });
+
+    // Star rating interaction
+    const stars = document.querySelectorAll('#starRating span');
+    const ratingInput = document.getElementById('rating');
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const value = parseInt(star.getAttribute('data-value'));
+        ratingInput.value = value;
+
+        stars.forEach(s => {
+          s.classList.remove('selected');
+          if (parseInt(s.getAttribute('data-value')) <= value) {
+            s.classList.add('selected');
+          }
+        });
+      });
+    });
+  </script>
+
+  <script src="reviews.js"></script>
+</body>
+</html>

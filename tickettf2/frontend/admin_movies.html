@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Movies (Admin)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    /* Top Admin Navbar */
+    .admin-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #007bff;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .admin-navbar h2 {
+      color: white;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .admin-navbar h2 span {
+      margin-left: 8px;
+    }
+
+    .admin-navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .admin-navbar a:hover {
+      color: #ffc107;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #007BFF;
+    }
+
+    #toggleFormBtn {
+      display: block;
+      margin: 20px auto 10px auto;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    #addMovieForm {
+      display: none;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    #addMovieForm label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+    }
+
+    #addMovieForm input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #addMovieForm button[type="submit"] {
+      margin-top: 20px;
+      padding: 12px 18px;
+      font-size: 16px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      margin: 2px;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .book-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .admin-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .admin-navbar h2 {
+        margin-bottom: 10px;
+      }
+
+      .admin-navbar div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      th, td {
+        font-size: 13px;
+      }
+
+      #toggleFormBtn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Admin Navbar -->
+  <div class="admin-navbar">
+    <h2>🎬 <span>TicketWala Admin</span></h2>
+    <div>
+      <a href="admin_dashboard.html">Dashboard</a>
+      <a href="admin_movies.html">Movies</a>
+      <a href="users.html">Users</a>
+      <a href="payments.html">Payments</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <!-- Page Content -->
+  <div class="container">
+    <h1>Admin - Manage Movies</h1>
+    <div id="movieStatus" style="display:none; margin: 12px 0; padding: 10px 12px; border-radius: 6px; font-weight: bold;"></div>
+
+    <button id="toggleFormBtn">Add New Movie</button>
+
+    <form id="addMovieForm">
+      <input type="hidden" id="movie_id" />
+      <label>Title: <input type="text" id="title" required /></label>
+      <label>Genre: <input type="text" id="genre" required /></label>
+      <label>Duration: <input type="number" id="duration" required /></label>
+      <label>Language: <input type="text" id="language" required /></label>
+      <label>Release Date: <input type="date" id="release_date" required /></label>
+      <label>Rating: <input type="number" id="rating" step="0.1" required /></label>
+      <label>Description: <input type="text" id="description" required /></label>
+      <label>
+        Poster URL: 
+        <input type="url" id="poster_url" placeholder="https://example.com/image.jpg" required />
+        <small style="display:block; color:#666; margin-top:5px;">Must be a complete URL starting with http:// or https://</small>
+      </label>
+      <label>
+        Trailer URL: 
+        <input type="url" id="trailer_url" placeholder="https://www.youtube.com/watch?v=..." required />
+        <small style="display:block; color:#666; margin-top:5px;">Must be a complete URL starting with http:// or https://</small>
+      </label>
+      <button type="submit">Save Movie</button>
+    </form>
+
+    <table id="moviesTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Genre</th>
+          <th>Duration</th>
+          <th>Language</th>
+          <th>Release Date</th>
+          <th>Rating</th>
+          <th>Description</th>
+          <th>Poster</th>
+          <th>Trailer</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="admin_movies.js"></script>
+  <script>
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

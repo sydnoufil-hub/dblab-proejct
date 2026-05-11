@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top 5 Rated Movies</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0 10px;
+      font-size: 2.2rem;
+      color: #ffc107;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: auto;
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+      font-size: 1rem;
+    }
+
+    tr:nth-child(even) {
+      background-color: #2a2a2a;
+    }
+
+    tr:nth-child(odd) {
+      background-color: #1a1a1a;
+    }
+
+    td {
+      color: #eaeaea;
+      font-size: 14px;
+    }
+
+    .back-btn {
+      margin: 30px auto 10px;
+      display: block;
+      background-color: #ffc107;
+      color: black;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #e0a800;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Top 5 Rated Movies</h1>
+  <div class="container">
+    <table id="top5Table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button class="back-btn" onclick="goToDashboard()">← Back to Dashboard</button>
+  </div>
+
+  <script>
+    const role = (localStorage.getItem("loggedInUserRole") || "").toLowerCase();
+    if (!["admin", "customer"].includes(role)) {
+      alert("Access denied. Please log in.");
+      window.location.href = "login.html";
+    }
+
+    function goToDashboard() {
+      if (role === "admin") {
+        window.location.href = "admin_dashboard.html";
+      } else {
+        window.location.href = "dashboard_customer.html";
+      }
+    }
+  </script>
+
+  <script>
+    async function fetchTop5RatedMovies() {
+      try {
+        const response = await fetch('http://localhost:3000/Top5RatedMovies');
+        const movies = await response.json();
+
+        const tbody = document.querySelector('#top5Table tbody');
+        tbody.innerHTML = '';
+
+        movies.forEach(movie => {
+          const row = tbody.insertRow();
+          row.insertCell(0).innerText = movie.title;
+          row.insertCell(1).innerText = movie.rating;
+        });
+      } catch (error) {
+        console.error('Failed to fetch top 5 rated movies:', error);
+      }
+    }
+
+    window.onload = fetchTop5RatedMovies;
+  </script>
+</body>
+</html>

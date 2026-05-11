@@ -1,0 +1,18 @@
+<!-- navbar_customer.html -->
+<nav style="background-color: #007BFF; padding: 12px; display: flex; flex-wrap: wrap; gap: 16px;">
+    <a href="dashboard_customer.html" style="color: white;">Dashboard</a>
+    <a href="movies.html" style="color: white;">Movies</a>
+    <a href="shows.html" style="color: white;">Shows</a>
+    <a href="moviereviews.html" style="color: white;">Reviews</a>
+    <a href="top10rated.html" style="color: white;">Top 10</a>
+    <a href="top5rated.html" style="color: white;">Top 5</a>
+    <a href="#" onclick="logout()" style="color: white; margin-left: auto;">Logout</a>
+  </nav>
+  
+  <script>
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+  

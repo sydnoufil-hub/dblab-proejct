@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shows List</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+      color: #333;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .add-show-btn {
+      display: block;
+      margin: 20px auto;
+      background-color: #007BFF;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .add-show-btn:hover {
+      background-color: #0056b3;
+    }
+
+    form {
+      display: none;
+      background-color: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button[type="submit"] {
+      background-color: #28a745;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    .action-btn {
+      padding: 5px 10px;
+      margin-right: 5px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 30px;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <h1>Shows List</h1>
+  <div class="container">
+    <button id="toggleFormBtn" class="add-show-btn">Add New Show</button>
+
+    <form id="addShowForm">
+      <input type="hidden" id="show_id" />
+
+      <label for="movie_id">Movie:</label>
+      <select id="movie_id" required>
+        <option value="">-- Select a Movie --</option>
+      </select>
+
+      <label for="theater_id">Theater:</label>
+      <select id="theater_id" required>
+        <option value="">-- Select a Theater --</option>
+      </select>
+
+      <label for="screen_id">Screen:</label>
+      <select id="screen_id" required>
+        <option value="">-- Select a Screen --</option>
+      </select>
+
+      <label for="show_time">Show Time:</label>
+      <input type="datetime-local" id="show_time" required />
+
+      <label for="available_seats">Available Seats:</label>
+      <input type="number" id="available_seats" value="220" required min="1" />
+
+      <label for="price">Price (PKR):</label>
+      <input type="number" id="price" value="500" required min="1" />
+
+      <button type="submit">Add Show</button>
+    </form>
+
+    <table id="showsTable">
+      <thead>
+        <tr>
+          <th>Show ID</th>
+          <th>Movie ID</th>
+          <th>Screen ID</th>
+          <th>Theater ID</th>
+          <th>Show Time</th>
+          <th>Available Seats</th>
+          <th>Price (PKR)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById("toggleFormBtn").addEventListener("click", function () {
+        const form = document.getElementById("addShowForm");
+        const isHidden = form.style.display === "none" || form.style.display === "";
+        form.style.display = isHidden ? "block" : "none";
+        this.textContent = isHidden ? "Hide Form" : "Add New Show";
+      });
+
+      const role = (localStorage.getItem("loggedInUserRole") || "guest").toLowerCase();
+      fetch('navbar.html')
+        .then(res => res.text())
+        .then(html => {
+          if (role === "admin") {
+            document.getElementById("navbar-container").innerHTML = html;
+          } else {
+            document.getElementById("navbar-container").innerHTML = `...`;
+          }
+        });
+    });
+  </script>
+
+  <script src="shows.js"></script>
+</body>
+</html>

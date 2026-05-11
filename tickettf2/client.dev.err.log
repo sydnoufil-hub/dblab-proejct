@@ -1,0 +1,8 @@
+[2m1:45:02 AM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /Movies[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)
+[2m1:45:29 AM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /Movies[39m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1142:49)
+    at afterConnectMultiple (node:net:1723:7)

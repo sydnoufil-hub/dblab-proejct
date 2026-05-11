@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Cinema App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #1e90ff;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .logout-btn {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .logout-btn:hover {
+      background: #b52a37;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 0 15px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      padding: 30px 20px;
+      text-align: center;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to TicketWala</h1>
+    <p>This is your admin dashboard – manage users, movies, shows, and monitor system performance.</p>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </header>
+
+  <main>
+    <!-- Editable Tables -->
+    <div class="card"><a href="users.html">Manage Users</a></div>
+    <div class="card"><a href="theaters.html">Manage Theaters</a></div>
+    <div class="card"><a href="screens.html">Manage Screens</a></div>
+    <div class="card"><a href="seats.html">Manage Seats</a></div>
+    <div class="card"><a href="shows.html">Manage Shows</a></div>
+    <div class="card"><a href="admin_movies.html">Manage Movies</a></div>
+    <div class="card"><a href="bookings.html">Manage Bookings</a></div>
+    <div class="card"><a href="payments.html">Manage Payments</a></div>
+    <div class="card"><a href="admins.html">Manage Admins</a></div>
+
+    <!-- Views -->
+    <div class="card"><a href="successfulpayments.html">Successful Payments</a></div>
+    <div class="card"><a href="pendingpayments.html">Pending Payments</a></div>
+    <div class="card"><a href="mostrecentmovies.html">Most Recent Movies</a></div>
+    <div class="card"><a href="toprated.html">Top Rated Movies</a></div>
+    <div class="card"><a href="lowestratedmovies.html">Lowest Rated Movies</a></div>
+    <div class="card"><a href="shortestmovies.html">Shortest Movies</a></div>
+    <div class="card"><a href="top10rated.html">Top 10 Rated Movies</a></div>
+    <div class="card"><a href="top5rated.html">Top 5 Rated Movies</a></div>
+    <div class="card"><a href="highestgrossingmovies.html">Highest Grossing Movies</a></div>
+    <div class="card"><a href="frequentbookers.html">Frequent Bookers</a></div>
+    <div class="card"><a href="mostpopularmovies.html">Most Popular Movies</a></div>
+    <div class="card"><a href="activescreens.html">Active Screens</a></div>
+    <div class="card"><a href="mostactivetheaters.html">Most Active Theaters</a></div>
+    <div class="card"><a href="lowticketsalesshows.html">Low Ticket Sales Shows</a></div>
+    <div class="card"><a href="bookingsbygenre.html">Bookings by Genre</a></div>
+    <div class="card"><a href="moviereviews.html">Movie Reviews</a></div>
+  </main>
+
+  <footer>
+    &copy; 2025 TicketWala Dashboard
+  </footer>
+
+  <script>
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        card.addEventListener('click', () => {
+          const link = card.querySelector('a');
+          if (link) window.location.href = link.href;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

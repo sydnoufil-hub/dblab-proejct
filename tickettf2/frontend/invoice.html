@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎟️ Booking Invoice</title>
+  <style>
+    /* Full-screen animated particle background */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      background: #0f0f0f;
+      overflow: hidden;
+      position: relative;
+      color: white;
+    }
+
+    canvas#bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .invoice-container {
+      position: relative;
+      z-index: 1;
+      background-color: rgba(20, 20, 20, 0.95);
+      padding: 40px;
+      width: 420px;
+      margin: auto;
+      margin-top: 60px;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+      border: 2px solid #ffcc00;
+      color: white;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffcc00;
+      font-size: 22px;
+      margin-bottom: 25px;
+    }
+
+    .highlight {
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 12px;
+      border-left: 4px solid #ffcc00;
+      margin-bottom: 20px;
+    }
+
+    .label {
+      font-weight: bold;
+      font-size: 14px;
+      color: #ffcc00;
+      margin-top: 10px;
+    }
+
+    .value {
+      color: #eee;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 20px;
+    }
+
+    .footer strong {
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <div class="invoice-container">
+    <h2>🎫 Booking Invoice</h2>
+
+    <div class="highlight">
+      <div class="label">User ID:</div>
+      <div class="value" id="userId"></div>
+
+      <div class="label">Show ID:</div>
+      <div class="value" id="showId"></div>
+
+      <div class="label">Screen ID:</div>
+      <div class="value" id="screenId"></div>
+    </div>
+
+    <div class="label">Seats Booked:</div>
+    <div class="value" id="seatList"></div>
+
+    <div class="label">Total Paid:</div>
+    <div class="value">Rs. <span id="totalPrice"></span></div>
+
+    <div class="label">Transaction ID:</div>
+    <div class="value" id="txnId"></div>
+
+    <div class="label">Payment Method:</div>
+    <div class="value" id="paymentMethod"></div>
+
+    <div class="footer">
+      Thank you for booking with <strong>TicketWala</strong>!<br>
+      Enjoy your movie 🍿
+    </div>
+  </div>
+
+  <script>
+    // Inject data from localStorage
+    const userId = localStorage.getItem("loggedInUserId");
+    const showId = localStorage.getItem("selectedShowId");
+    const screenId = localStorage.getItem("selectedScreenId");
+    const selectedSeats = JSON.parse(localStorage.getItem("selectedSeats")) || [];
+    const txnId = localStorage.getItem("transactionId") || "Auto-generated";
+    const paymentMethod = localStorage.getItem("paymentMethod") || "Not specified";
+
+    let total = 0;
+    let seatDisplay = "";
+    selectedSeats.forEach(seat => {
+      seatDisplay += seat.seat_number + " ";
+      total += parseFloat(seat.price);
+    });
+
+    document.getElementById("userId").innerText = userId;
+    document.getElementById("showId").innerText = showId;
+    document.getElementById("screenId").innerText = screenId;
+    document.getElementById("seatList").innerText = seatDisplay.trim();
+    document.getElementById("totalPrice").innerText = total.toFixed(2);
+    document.getElementById("txnId").innerText = txnId;
+    document.getElementById("paymentMethod").innerText = paymentMethod;
+  </script>
+
+  <script>
+    // Simple animated particle background
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    for (let i = 0; i < 100; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 1,
+        dx: Math.random() * 0.5 - 0.25,
+        dy: Math.random() * 0.5 - 0.25
+      });
+    }
+
+    function animate() {
+      ctx.fillStyle = "#0f0f0f";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ffcc00";
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment - TicketWala</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif') repeat;
+      background-size: cover;
+      animation: scrollBG 20s linear infinite;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes scrollBG {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 0; }
+    }
+
+    .payment-container {
+      background-color: rgba(20, 20, 20, 0.95);
+      padding: 40px;
+      width: 400px;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+      color: white;
+      border: 2px solid #ffcc00;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffcc00;
+      font-size: 22px;
+      margin-bottom: 25px;
+    }
+
+    .summary-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #888;
+      background-color: #f0f0f0;
+      color: #000;
+      outline: none;
+      border-radius: 0;
+      box-sizing: border-box;
+    }
+
+    select:focus, input:focus {
+      border: 1px solid #ffcc00;
+      background-color: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ffcc00;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 0;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <h2>💳 Select Your Payment Method</h2>
+
+    <div class="summary-box">
+      <p><strong>Seats Selected:</strong> <span id="seatList"></span></p>
+      <p><strong>Total Price:</strong> Rs. <span id="totalPrice"></span></p>
+    </div>
+
+    <form id="paymentForm">
+      <label for="payment_method">Payment Method:</label>
+      <select id="payment_method" required>
+        <option value="">Select Method</option>
+        <option value="Card">Card</option>
+        <option value="Wallet">Wallet</option>
+        <option value="UPI">UPI</option>
+      </select>
+
+      <label for="transaction_id">Transaction ID:</label>
+      <input type="text" id="transaction_id" readonly />
+
+      <button type="submit">Submit Payment</button>
+    </form>
+  </div>
+
+  <script src="payment.js"></script>
+</body>
+</html>

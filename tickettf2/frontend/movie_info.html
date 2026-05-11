@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Info</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .info-box {
+      background-color: #1c1c1c;
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffc107;
+    }
+
+    p {
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    a {
+      color: #00d0ff;
+      word-break: break-all;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      display: block;
+      background-color: #ffc107;
+      color: black;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 15px;
+      text-align: center;
+      cursor: pointer;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background-color: #e0a800;
+    }
+  </style>
+</head>
+<body>
+  <div class="info-box" id="infoContainer">
+    <h1>Loading...</h1>
+  </div>
+
+  <script>
+    async function loadMovieInfo() {
+      const movieId = localStorage.getItem("selectedMovieId");
+      if (!movieId) {
+        document.getElementById("infoContainer").innerHTML = "<h1>No movie selected</h1>";
+        return;
+      }
+
+      try {
+        const response = await fetch("http://localhost:3000/Movies");
+        const movies = await response.json();
+        const movie = movies.find(m => m.movie_id == movieId);
+
+        if (!movie) {
+          document.getElementById("infoContainer").innerHTML = "<h1>Movie not found</h1>";
+          return;
+        }
+
+        let trailerMarkup = "<p><strong>Trailer:</strong> Not available</p>";
+        try {
+          const trailerUrl = new URL(movie.trailer_url);
+          if (trailerUrl.hostname !== "example.com") {
+            trailerMarkup = `<p><strong>Trailer:</strong> <a href="${movie.trailer_url}" target="_blank" rel="noopener noreferrer">${movie.trailer_url}</a></p>`;
+          }
+        } catch {
+          trailerMarkup = "<p><strong>Trailer:</strong> Not available</p>";
+        }
+
+        document.getElementById("infoContainer").innerHTML = `
+          <h1>${movie.title}</h1>
+          <p><strong>Description:</strong> ${movie.description}</p>
+          ${trailerMarkup}
+          <a href="movies.html" class="back-btn">← Back to Movies</a>
+        `;
+      } catch (err) {
+        console.error("Failed to load movie info:", err);
+        document.getElementById("infoContainer").innerHTML = "<h1>Error loading movie info</h1>";
+      }
+    }
+
+    window.onload = loadMovieInfo;
+  </script>
+</body>
+</html>

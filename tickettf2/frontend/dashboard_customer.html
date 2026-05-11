@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎟️ TicketWala Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      height: 100%;
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      background: url("https://media.tenor.com/xVWdz-FsImUAAAAC/happy-friday-the13th.gif") center center / cover no-repeat;
+      opacity: 0.13;
+      filter: brightness(0.9);
+    }
+
+    nav {
+      background-color: #ffcc00;
+      padding: 12px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    nav a {
+      color: #000;
+      font-weight: bold;
+      margin: 0 18px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: crimson;
+    }
+
+    header {
+      padding: 50px 20px 20px;
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.65);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      color: #ffcc00;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #eee;
+      margin-top: 10px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 2px solid #ffcc00;
+      padding: 30px;
+      text-align: center;
+      backdrop-filter: blur(3px);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+    }
+
+    .card a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      color: #aaa;
+      font-size: 0.9rem;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Updated Customer Navigation (No "Shows") -->
+  <nav>
+    <a href="dashboard_customer.html">Dashboard</a>
+    <a href="movies.html">Movies</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="top10rated.html">Top 10</a>
+    <a href="top5rated.html">Top 5</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>🎬 Welcome to TicketWala</h1>
+    <p>Customer Dashboard — Choose an experience</p>
+  </header>
+
+  <!-- Cards -->
+  <main>
+    <div class="card"><a href="movies.html">🍿 Book Movies</a></div>
+    <div class="card"><a href="top10rated.html">⭐ Top 10 Rated</a></div>
+    <div class="card"><a href="top5rated.html">🌟 Top 5 Rated</a></div>
+    <div class="card"><a href="reviews.html">📝 Your Reviews</a></div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 TicketWala | Your Ultimate Movie Companion 🎟️
+  </footer>
+
+  <script>
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    const role = (localStorage.getItem("loggedInUserRole") || "").toLowerCase();
+    if (role !== "customer") {
+      alert("Access denied. Customers only.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
